@@ -2,25 +2,25 @@
 
 A secure desktop messaging application built with **JavaFX, FastAPI, and custom encryption systems**.
 
-JavaFXEncryptor is a cross-platform chat application that allows users to communicate through a modern desktop interface with real-time messaging, image sharing, automatic message synchronization, and network-based communication.
+JavaFXEncryptor is a cross-platform desktop communication application that allows users to exchange text messages, send optimized images, and communicate through a client-server architecture.
 
-The project combines Java desktop development with a Python backend to create a complete client-server messaging architecture.
+The project combines a JavaFX desktop client with a Python FastAPI backend while integrating **DECompressor**, a custom image compression application, for optimized image sharing.
 
 ---
 
 # Overview
 
-JavaFXEncryptor was developed as a personal software engineering project to explore:
+JavaFXEncryptor was developed as a personal full-stack software engineering project focused on:
 
 - Desktop application development
 - Client-server architecture
 - Network communication
-- Secure message transmission
-- JavaFX user interface design
-- API integration
-- Image processing workflows
+- Secure messaging systems
+- API development
+- Image processing integration
+- User interface engineering
 
-The application provides a Discord/WhatsApp-inspired messaging experience while implementing custom systems for communication, encryption, and media handling.
+The goal of this project was to create a modern messaging experience inspired by applications such as Discord and WhatsApp while building every major component independently.
 
 ---
 
@@ -31,50 +31,53 @@ The application provides a Discord/WhatsApp-inspired messaging experience while 
 - Real-time text messaging
 - Automatic message synchronization
 - User-to-user conversations
-- Message bubbles with sender alignment
-- Chat interface inspired by modern messaging applications
+- Custom message bubbles
+- Sender/receiver message alignment
+- User search system
 
-Messages automatically update using a background refresh system without requiring users to manually reload conversations.
+Messages automatically refresh without requiring users to reload the application.
 
 ---
 
-## Image Messaging
+# Image Messaging
 
-JavaFXEncryptor supports image communication between users.
+JavaFXEncryptor supports image communication through integration with **DECompressor**.
 
 Features:
 
+- Image compression before sending
 - Image uploading
-- Image preview inside chat
-- Image bubble interface
+- Image preview inside conversations
 - Full-size image preview
 - Image downloading
-- Integration with DECompressor for image optimization
+- Optimized image transfer
 
-Images are transferred through the backend API and displayed directly inside conversations.
+The sender can compress and customize images before they are uploaded to reduce file size while maintaining quality.
 
 ---
 
-## Desktop User Interface
+# User Interface
 
-Built completely with JavaFX.
+The application uses JavaFX to provide a modern desktop experience.
 
-Includes:
+Included components:
 
-- Dark-themed interface
+- Dark themed interface
 - User sidebar
 - Search users
 - Chat header
-- Message area
-- Input controls
+- Message display area
+- Text input system
 - Image sharing button
-- Conversation management
+- Custom message bubbles
 
-The UI uses custom JavaFX components including:
+Custom JavaFX components:
 
-- MessageBubble
-- ImageMessageBubble
-- UserCard
+```
+MessageBubble
+ImageMessageBubble
+UserCard
+```
 
 ---
 
@@ -91,9 +94,9 @@ JavaFXEncryptor follows a client-server architecture.
                       |
               FastAPI Backend Server
                       |
-        -------------------------------
-        |                             |
-   Message Storage              Image Storage
+        --------------------------------
+        |                              |
+ Message Storage                 Image Storage
         |
         |
               JavaFX Desktop Client
@@ -106,13 +109,13 @@ JavaFXEncryptor follows a client-server architecture.
 
 # Technologies Used
 
-## Frontend
+## JavaFX Client
 
 | Technology | Purpose |
 |-|-|
-| Java | Core application language |
-| JavaFX | Desktop user interface |
-| Gson | JSON communication |
+| Java | Main programming language |
+| JavaFX | Desktop UI framework |
+| Gson | JSON parsing |
 | Java HTTP Client | API communication |
 
 ---
@@ -122,61 +125,18 @@ JavaFXEncryptor follows a client-server architecture.
 | Technology | Purpose |
 |-|-|
 | Python | Backend language |
-| FastAPI | REST API server |
-| Uvicorn | Server deployment |
+| FastAPI | REST API framework |
+| Uvicorn | Server hosting |
 
 ---
 
-## Additional Technologies
+## Image Processing
 
-- Custom encryption utilities
-- REST API communication
-- Image processing integration
-- Local network communication
-
----
-
-# Backend API
-
-The FastAPI server provides multiple endpoints:
-
-## Send Message
-
-```
-POST /send-message
-```
-
-Sends text messages between users.
-
----
-
-## Send Image
-
-```
-POST /send-image
-```
-
-Uploads image messages.
-
----
-
-## Retrieve Messages
-
-```
-GET /messages/{username}
-```
-
-Returns messages associated with a user.
-
----
-
-## Image Access
-
-```
-GET /uploads/{filename}
-```
-
-Provides access to uploaded images.
+| Technology | Purpose |
+|-|-|
+| DECompressor | Image optimization |
+| Pillow | Image processing |
+| PyQt5 | Compression application UI |
 
 ---
 
@@ -187,7 +147,7 @@ JavaFXEncryptor/
 
 │
 ├── src/
-│   │
+│
 │   ├── api/
 │   │   └── ApiClient.java
 │   │
@@ -221,83 +181,66 @@ JavaFXEncryptor/
 
 ---
 
-# Encryption System
-
-JavaFXEncryptor includes a custom encryption utility designed for protecting message content during communication.
-
-The encryption layer is separated into its own module:
-
-```
-crypto/
-└── CryptoUtils.java
-```
-
-This modular design allows encryption methods to be improved independently from the messaging system.
-
-Future improvements include:
-
-- AES encryption
-- Public/private key exchange
-- End-to-end encryption
-- Secure key management
-
----
-
-# Local Network Support
-
-The application supports communication between devices connected to the same network.
-
-Instead of using:
-
-```
-localhost
-```
-
-the client can connect through a local IP address:
-
-```
-192.168.x.x:8000
-```
-
-allowing multiple devices on the same Wi-Fi network to communicate.
-
----
-
 # Installation
 
 ## Requirements
 
-Install:
+Before installing JavaFXEncryptor, install:
 
 - Java JDK 17+
 - JavaFX SDK
 - Python 3.10+
+- Git
 
 ---
 
-# Running the Backend
+# 1. Clone JavaFXEncryptor
 
-Navigate to backend:
+```bash
+git clone https://github.com/yourusername/JavaFXEncryptor.git
+
+cd JavaFXEncryptor
+```
+
+---
+
+# 2. Backend Setup
+
+Navigate to the backend:
 
 ```bash
 cd backend
 ```
 
-Install dependencies:
+Install Python dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Start server:
+Start the FastAPI server:
 
 ```bash
 uvicorn main:app --host 0.0.0.0 --port 8000
 ```
 
+The server will now run at:
+
+```
+http://localhost:8000
+```
+
 ---
 
-# Running the JavaFX Client
+# 3. JavaFX Client Setup
+
+Make sure JavaFX SDK is installed.
+
+Example:
+
+```
+javafx-sdk-26.0.1
+```
 
 Compile:
 
@@ -322,17 +265,227 @@ ui.Main
 
 ---
 
-# Development Goals
+# DECompressor Installation
 
-This project was created to gain experience with:
+JavaFXEncryptor uses DECompressor for image optimization.
 
-- Java desktop development
-- JavaFX UI engineering
-- REST APIs
-- Backend integration
-- Network programming
-- Encryption systems
-- Software architecture
+DECompressor is a separate Python desktop application.
+
+Repository:
+
+```
+https://github.com/yourusername/DECompressor
+```
+
+---
+
+# Installing DECompressor
+
+Clone the repository:
+
+```bash
+git clone https://github.com/yourusername/DECompressor.git
+```
+
+Enter the directory:
+
+```bash
+cd DECompressor
+```
+
+Create a virtual environment:
+
+```bash
+python -m venv venv
+```
+
+Activate it.
+
+## macOS/Linux
+
+```bash
+source venv/bin/activate
+```
+
+## Windows
+
+```bash
+venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run:
+
+```bash
+python UI.py
+```
+
+---
+
+# Using Image Sharing
+
+To send an image:
+
+1. Open JavaFXEncryptor
+2. Select a user
+3. Press the image button
+4. DECompressor opens
+5. Select an image
+6. Configure:
+
+- Compression quality
+- Image size
+- Output format
+- Metadata options
+
+7. Export the compressed image
+8. The image is uploaded automatically
+9. The receiver sees the image in the chat
+
+---
+
+# Network Configuration
+
+JavaFXEncryptor supports communication between devices connected to the same network.
+
+By default:
+
+```
+localhost:8000
+```
+
+only works on the same computer.
+
+---
+
+## Enable Local Network Communication
+
+Find the computer's local IP address.
+
+### macOS
+
+```bash
+ipconfig getifaddr en0
+```
+
+Example:
+
+```
+192.168.84.171
+```
+
+---
+
+Start FastAPI:
+
+```bash
+uvicorn main:app --host 0.0.0.0 --port 8000
+```
+
+---
+
+Update the Java client:
+
+```java
+private static final String SERVER =
+"http://192.168.84.171:8000";
+```
+
+Now devices connected to the same Wi-Fi network can communicate.
+
+---
+
+# Encryption System
+
+JavaFXEncryptor includes a dedicated encryption module:
+
+```
+crypto/
+
+CryptoUtils.java
+```
+
+The encryption system is separated from the messaging system, allowing future improvements.
+
+Planned improvements:
+
+- AES encryption
+- Public/private key exchange
+- End-to-end encryption
+- Secure key management
+
+---
+
+# API Endpoints
+
+## Send Message
+
+```
+POST /send-message
+```
+
+---
+
+## Send Image
+
+```
+POST /send-image
+```
+
+---
+
+## Retrieve Messages
+
+```
+GET /messages/{username}
+```
+
+---
+
+## Image Retrieval
+
+```
+GET /image/{filename}
+```
+
+---
+
+# Troubleshooting
+
+## Application does not start
+
+Check:
+
+- Java version
+- JavaFX installation
+- Correct module path
+- Gson library location
+
+---
+
+## Cannot connect to server
+
+Check:
+
+- FastAPI is running
+- Devices are on the same Wi-Fi
+- Firewall allows port 8000
+- Correct IP address is configured
+
+---
+
+## Images do not appear
+
+Check:
+
+- DECompressor exported the image successfully
+- Backend upload folder exists
+- Image endpoint is reachable
 
 ---
 
@@ -344,27 +497,28 @@ Planned features:
 - User authentication
 - Account creation
 - Password hashing
-- True end-to-end encryption
+- End-to-end encryption
 - Message timestamps
-- Message status indicators
-- Online/offline status
+- Read receipts
 - Typing indicators
-- Push notifications
+- Online status
 - Cloud deployment
-- Multi-platform installers
+- Mobile version
+- Professional installers
 
 ---
 
 # Screenshots
 
-(Add screenshots here)
+(Add application screenshots here)
 
-Examples:
+Recommended screenshots:
 
-- Login/User selection screen
-- Chat interface
+- Main chat interface
+- User list
 - Image preview
-- Messaging demonstration
+- DECompressor integration
+- Multiple device communication
 
 ---
 
@@ -374,10 +528,11 @@ Examples:
 
 Developed as a personal software engineering project focused on:
 
-- Secure communication systems
-- Desktop applications
+- Java desktop development
+- Backend engineering
 - Network programming
-- Full-stack development
+- Secure communication
+- Image processing systems
 
 ---
 
@@ -387,4 +542,6 @@ Copyright © 2026 Doruk Ersoy
 
 All rights reserved.
 
-This project is provided for educational and portfolio purposes only. No part of this software may be copied, modified, distributed, or used commercially without explicit written permission from the author.
+This project is provided for educational and portfolio purposes only.
+
+No part of this software may be copied, modified, distributed, or used commercially without explicit written permission from the author.
